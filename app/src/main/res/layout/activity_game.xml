@@ -1,0 +1,171 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Таймер -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:gravity="center_vertical"
+            android:background="#F0F0F0"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="⏱️ Час:"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <Chronometer
+                android:id="@+id/chronometer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#6200EE"/>
+
+        </LinearLayout>
+
+        <!-- Інструкція -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="👆 Клікайте на літери по черзі, щоб скласти слово!\n✨ Вибрані літери матимуть фіолетову рамку"
+            android:textSize="12sp"
+            android:textColor="#666666"
+            android:padding="8dp"
+            android:gravity="center"
+            android:background="#FFF9C4"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Ігрова матриця -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <GridLayout
+                android:id="@+id/gridLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="4dp"
+                android:background="#DDDDDD"
+                android:minHeight="300dp"/>
+
+        </FrameLayout>
+
+        <!-- Статистика -->
+        <TextView
+            android:id="@+id/tvWordsFound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Знайдено слів: 0/15"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#6200EE"
+            android:padding="12dp"
+            android:background="#F0F0F0"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Список знайдених слів -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvWordsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Знайдені слова з'являться тут..."
+                android:textSize="14sp"
+                android:padding="12dp"
+                android:background="#F9F9F9"
+                android:lineSpacingExtra="4dp"/>
+
+        </ScrollView>
+        <!-- Підказки зі словами (тільки для EASY) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvWordHints"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Слова для пошуку..."
+                android:textSize="14sp"
+                android:padding="12dp"
+                android:background="#E8F5E9"
+                android:lineSpacingExtra="4dp"
+                android:visibility="visible"/>
+
+        </ScrollView>
+
+        <!-- Поле вводу (буде сховане в коді) -->
+        <EditText
+            android:id="@+id/etSearchWord"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"/>
+
+        <!-- Кнопка перевірки (буде сховане в коді) -->
+        <Button
+            android:id="@+id/btnSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"/>
+
+        <!-- Кнопка завершення -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <Button
+                android:id="@+id/btnShowWords"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="📝 Слова"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp"
+                style="@style/Widget.AppCompat.Button.Borderless.Colored"/>
+
+            <Button
+                android:id="@+id/btnClearSelection"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="Скинути"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp"
+                style="@style/Widget.AppCompat.Button.Borderless.Colored"/>
+
+            <Button
+                android:id="@+id/btnFinish"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="Завершити"
+                android:textSize="12sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
