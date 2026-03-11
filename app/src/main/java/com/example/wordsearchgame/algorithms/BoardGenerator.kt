@@ -25,7 +25,7 @@ class BoardGenerator {
 
             var attempts = 0
             var placed = false
-            val maxAttempts = 50 // Зменшено зі 200 до 50
+            val maxAttempts = 50
 
             while (attempts < maxAttempts && !placed) {
                 // Додаткова перевірка timeout всередині циклу
